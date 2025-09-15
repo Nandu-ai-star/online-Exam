@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>English Exam Result</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      color: #007bff;
+    }
+    .score-box {
+      font-size: 24px;
+      margin-top: 30px;
+      color: #333;
+    }
+    #goHomeBtn {
+      display: none;
+      margin-top: 30px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #goHomeBtn:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h1>English Exam Result</h1>
+  <div class="score-box" id="scoreDisplay"></div>
+  <button id="goHomeBtn">Go to Home</button>
+
+  <script>
+    const score = localStorage.getItem("englishScore");
+    const total = localStorage.getItem("englishTotal");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const goHomeBtn = document.getElementById("goHomeBtn");
+
+    if (score !== null && total !== null && parseInt(score) <= 5) {
+      const percentage = ((score / total) * 100).toFixed(2);
+      scoreDisplay.innerText = 
+        `You scored ${score} out of ${total} (${percentage}%)\n\n Try to get good marks, Don’t be discouraged—this is just the beginning.`;
+    } else if (score !== null && total !== null && parseInt(score) == 7) {
+      const percentage = ((score / total) * 100).toFixed(2);
+      scoreDisplay.innerText = 
+        `You scored ${score} out of ${total} (${percentage}%)\n\n Decent Performance`;
+    } else if (score !== null && total !== null && parseInt(score) == 8) {
+      const percentage = ((score / total) * 100).toFixed(2);
+      scoreDisplay.innerText = 
+        `You scored ${score} out of ${total} (${percentage}%)\n\n Good Performance, Well done! Your hard work is paying off. Keep it up`;
+    } else if (score !== null && total !== null && parseInt(score) == 9) {
+      const percentage = ((score / total) * 100).toFixed(2);
+      scoreDisplay.innerText = 
+        `You scored ${score} out of ${total} (${percentage}%)\n\n Very Good Performance`;
+    } else if (score !== null && total !== null && parseInt(score) == 10) {
+      const percentage = ((score / total) * 100).toFixed(2);
+      scoreDisplay.innerText = 
+        `You scored ${score} out of ${total} (${percentage}%)\n\n Outstanding Performance`;
+    } else {
+      scoreDisplay.innerText = 
+        "No score data found. Please complete the exam first.";
+    }
+
+    // Show Go Home button
+    goHomeBtn.style.display = "inline-block";
+
+    // Redirect on button click
+    goHomeBtn.addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

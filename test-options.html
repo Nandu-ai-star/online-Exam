@@ -1,0 +1,59 @@
+    <!-- test-options.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Test Type</title>
+    <link rel="stylesheet" href="about-style.css"> <!-- Use the same CSS file or create a new one -->
+</head>
+<body>
+
+    <div class="main">
+        <div class="navbar">
+            <div class="icon">
+                <h2 class="logo">ONLINE EXAMINATION SYSTEM </h2>
+            </div>
+
+            <div class="menu">
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="service.html">SERVICE</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content">
+            <h1>Select a Test Type</h1>
+
+            <p>Choose one of the following tests:</p>
+
+            <!-- Buttons for different test types -->
+            <div class="test-options">
+                <button class="test-btn" id="neetBtn">NEET</button>
+                <button class="test-btn" id="mainsBtn">MAINS</button>
+                <button class="test-btn" id="mockTestBtn">Mock Test</button>
+            </div>
+        </div>
+    </div>
+    
+
+    <script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons.js"></script>
+    <script>
+        // Redirect to login.html when NEET button is clicked
+        document.getElementById("neetBtn").addEventListener("click", function() {
+            window.location.href = "login1.html";
+        });
+// Redirect to login.html when MAINS button is clicked
+        document.getElementById("mainsBtn").addEventListener("click", function() {
+            window.location.href = "login2.html";
+        });
+        // Redirect to login.html when Mock Test button is clicked
+        document.getElementById("mockTestBtn").addEventListener("click", function() {
+            window.location.href = "login3.html";
+        });
+    </script>
+    
+</body>
+</html>

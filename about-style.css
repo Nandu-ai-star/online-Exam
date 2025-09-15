@@ -1,0 +1,133 @@
+/* about-style.css */
+
+/* General Reset and Box Sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #D9AFD9;
+    background-image: linear-gradient(0deg, #D9AFD9 0%, #97D9E1 100%);
+    
+    color: #0a0a0a;
+    line-height: 1.6;
+}
+
+/* Main Container */
+.main {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Navbar Styling */
+.navbar {
+    width: 100%;
+    background-color: #f300003d;
+    color: #131212;
+    padding: 10px 0;
+}
+
+.navbar .icon {
+    display: flex;
+    justify-content: center;
+}
+
+.navbar .logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.navbar .menu ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.navbar .menu ul li {
+    margin: 0 15px;
+}
+
+.navbar .menu ul li a {
+    color: #0c0c0c;
+    text-decoration: none;
+    font-size: 18px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.navbar .menu ul li a:hover {
+    color: #1e90ff;
+}
+
+/* Content Area for About Page */
+.content {
+    width: 80%;
+    max-width: 1200px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.content h1 {
+    text-decoration: underline;
+    font-size: 36px;
+    color: #5d0772;
+    margin-bottom: 20px;
+}
+
+.content h2 {
+    text-decoration: underline;
+    font-size: 28px;
+    color: #5d0772;
+    margin-bottom: 20px;
+}
+
+.content p {
+    font-size: 18px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.content ul {
+    list-style-type: disc;
+    text-align: left;
+    margin: 20px auto;
+    padding-left: 40px;
+    max-width: 800px;
+    font-size: 18px;
+}
+
+.content ul li {
+    margin-bottom: 10px;
+}
+
+/* Footer */
+footer {
+    width: 100%;
+    background-color: #6b6464;
+    color: #0e0e0e;
+    text-align: center;
+    padding: 15px;
+}
+.content .test-btn{
+    width: 160px;
+    height: 40px;
+    background: #7b0d7e;
+    border: none;
+    margin-bottom: 10px;
+    margin-left: 20px;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .4s ease;
+    
+}
+.test-btn:hover{
+    background-color: #6b6464;
+}

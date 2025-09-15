@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mains Exam Result</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      color: #007bff;
+    }
+    .score-box {
+      font-size: 24px;
+      margin-top: 30px;
+      color: #333;
+      white-space: pre-line; /* Preserves line breaks in text */
+    }
+   #goHomeBtn {
+  display: none;
+  margin-top: 30px;
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#goHomeBtn:hover {
+  background-color: #0056b3;
+}
+
+  </style>
+</head>
+<body>
+  <h1>Mains Exam Result</h1>
+  <div class="score-box" id="scoreDisplay"></div>
+  <button id="goHomeBtn">Go to Home</button>
+
+  <script>
+    const score = localStorage.getItem("mainsScore");
+    const total = localStorage.getItem("mainsTotal");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const goHomeBtn = document.getElementById("goHomeBtn");
+
+    let message = "";
+
+    if (score !== null && total !== null) {
+      const percentage = ((score / total) * 100).toFixed(2);
+      const numScore = parseInt(score);
+
+      if (numScore <= 5) {
+        message = `You scored ${score} out of ${total} (${percentage}%)\n\nTry to get good marks. Don’t be discouraged—this is just the beginning.`;
+      } else if (numScore === 7) {
+        message = `You scored ${score} out of ${total} (${percentage}%)\n\nDecent Performance.`;
+      } else if (numScore === 8) {
+        message = `You scored ${score} out of ${total} (${percentage}%)\n\nGood Performance! Well done. Your hard work is paying off. Keep it up.`;
+      } else if (numScore === 9) {
+        message = `You scored ${score} out of ${total} (${percentage}%)\n\nVery Good Performance.`;
+      } else if (numScore === 10) {
+        message = `You scored ${score} out of ${total} (${percentage}%)\n\nOutstanding Performance!`;
+      } else {
+        message = `You scored ${score} out of ${total} (${percentage}%)`;
+      }
+    } else {
+      message = "No score data found. Please complete the exam first.";
+    }
+
+    // Show result message
+    scoreDisplay.innerText = message;
+
+    // Show Go Home button
+    goHomeBtn.style.display = "inline-block";
+
+    // Redirect on button click
+    goHomeBtn.addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
